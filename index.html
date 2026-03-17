@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberVPN | Личный сервер</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap');
+
+        :root {
+            --bg-dark: #070913;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --accent-cyan: #00F0FF;
+            --accent-purple: #8A2BE2;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(138, 43, 226, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.15), transparent 25%);
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(7, 9, 19, 0.6);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .logo span { color: var(--accent-cyan); }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 20px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--text-main); }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 180px 5% 100px;
+            min-height: 100vh;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 60px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: left;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-card.popular {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.15);
+            transform: scale(1.05);
+        }
+        
+        .glass-card.popular:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .price {
+            font-size: 48px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .price span { font-size: 18px; color: var(--text-muted); font-weight: 400; }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+            color: var(--text-muted);
+        }
+
+        .features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: var(--accent-cyan);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* F.A.Q. Section */
+        .faq {
+            padding: 100px 5%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-question {
+            padding: 24px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
+        }
+
+        .faq-arrow {
+            transition: transform 0.3s ease;
+            color: var(--accent-cyan);
+            font-size: 20px;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            padding: 0 24px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 24px;
+        }
+
+        .faq-item.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.1);
+        }
+
+        /* Contacts Section */
+        .contacts {
+            padding: 100px 5% 150px;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 40% 55%;
+            gap: 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .contact-details {
+            margin-top: 40px;
+            color: var(--text-muted);
+        }
+
+        .contact-details div {
+            margin-bottom: 10px;
+        }
+
+        .contact-details span {
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            padding: 40px 5%;
+            color: var(--text-muted);
+            margin-top: 50px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* =========================================
+           АДАПТИВНОСТЬ (Media Queries)
+           ========================================= */
+
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 48px; }
+            .contacts-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .contact-info { text-align: center; }
+            .contact-details {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .pricing-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 5%;
+                gap: 15px;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            nav a { margin: 0; font-size: 14px; }
+            header .btn { display: none; }
+            .hero { padding: 140px 5% 60px; }
+            .hero-content h1 { font-size: 36px; }
+            .hero-content p { font-size: 16px; margin-bottom: 30px; }
+            .section-title { font-size: 32px; margin-bottom: 40px; }
+            .faq, .pricing, .contacts { padding: 60px 5%; }
+            .glass-card { padding: 30px; }
+            .glass-card.popular { transform: none; }
+            .glass-card.popular:hover { transform: translateY(-5px); }
+            .price { font-size: 40px; }
+            .faq-question { font-size: 16px; padding: 16px; }
+            .faq-answer { padding: 0 16px; }
+            .faq-item.active .faq-answer { padding-bottom: 16px; }
+            .contact-info h2 { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Cyber<span>VPN</span></a>
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#pricing">Цены</a>
+            <a href="#faq">F.A.Q.</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <a href="#pricing" class="btn">Подключиться</a>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Твой личный интернет.<br><span>Без границ и следов.</span></h1>
+            <p>Настройка персональных VPN-серверов с протоколами Amnezia и WireGuard. Полный контроль над трафиком, защита от DPI и блокировок.</p>
+            <a href="#pricing" class="btn">Выбрать тариф</a>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Прозрачные тарифы</h2>
+        <div class="pricing-grid">
+            
+            <div class="glass-card">
+                <h3>Базовый</h3>
+                <div class="price">$5<span>/мес</span></div>
+                <ul class="features">
+                    <li>Протокол WireGuard</li>
+                    <li>До 3 устройств</li>
+                    <li>Базовая защита трафика</li>
+                    <li>1 локация на выбор</li>
+                </ul>
+                <a href="#" class="btn btn-outline" style="display: block; text-align: center;">Выбрать</a>
+            </div>
+
+            <div class="glass-card popular">
+                <div style="color: var(--accent-cyan); font-size: 14px; margin-bottom: 10px;">ХИТ / ANTI-DPI</div>
+                <h3>Продвинутый</h3>
+                <div class="price">$9<span>/мес</span></div>
+                <ul class="features">
+                    <li>AmneziaVPN (Shadowsocks)</li>
+                    <li>Обход любых блокировок</li>
+                    <li>Безлимитные устройства</li>
+                    <li>Выделенный IP-адрес</li>
+                </ul>
+                <a href="#" class="btn" style="display: block; text-align: center;">Подключить</a>
+            </div>
+
+            <div class="glass-card">
+                <h3>Под ключ</h3>
+                <div class="price">$25<span>/мес</span></div>
+                <ul class="features">
+                    <li>Свой выделенный сервер (VPS)</li>
+                    <li>OpenVPN + WireGuard + Proxy</li>
+                    <li>Панель управления</li>
+                    <li>Поддержка 24/7</li>
+                </ul>
+                <a href="#" class="btn btn-outline" style="display: block; text-align: center;">Обсудить</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <h2 class="section-title">Частые вопросы</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">Законно ли использовать свой VPN? <span class="faq-arrow">▼</span></div>
+            <div class="faq-answer">Да, использование персональных VPN-серверов для защиты личных данных и шифрования трафика абсолютно легально. Вы просто арендуете сервер и настраиваете на нем защищенный канал связи.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Могут ли заблокировать AmneziaVPN или WireGuard? <span class="faq-arrow">▼</span></div>
+            <div class="faq-answer">Обычный WireGuard иногда подвергается блокировкам. Однако мы используем протоколы обфускации (например, через Amnezia), которые маскируют VPN-трафик под обычный веб-серфинг (HTTPS). Заблокировать его практически невозможно без отключения всего интернета.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Это сложно настроить самому на телефоне? <span class="faq-arrow">▼</span></div>
+            <div class="faq-answer">Абсолютно нет. После настройки сервера с нашей стороны, мы пришлем вам QR-код. Вам нужно будет только скачать приложение и отсканировать код. Всё заработает за 10 секунд.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Вы храните мои логи? <span class="faq-arrow">▼</span></div>
+            <div class="faq-answer">Нет. Сервер оформляется на ваши данные или выдается в виде "чистого" VPS. Мы лишь проводим разовую техническую настройку. У нас нет доступа к вашему трафику, а на самом сервере логирование отключается на этапе установки.</div>
+        </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+        <div class="contacts-grid">
+            <div class="contact-info">
+                <h2>Остались вопросы?</h2>
+                <p>Нужна кастомная настройка, корпоративный тариф или просто консультация? Мы всегда на связи.</p>
+                
+                <a href="#" class="btn" style="display: inline-block;">Написать в Telegram</a>
+                
+                <div class="contact-details">
+                    <div><span>Мессенджеры:</span> @CyberVPN_Support</div>
+                    <div><span>Часы работы:</span> Ежедневно с 10:00 до 22:00 (МСК)</div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <form onsubmit="event.preventDefault(); alert('Сообщение отправлено!');">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" class="form-control" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Telegram или Email</label>
+                        <input type="text" id="contact" class="form-control" placeholder="@username или mail@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" class="form-control" placeholder="Опишите вашу задачу..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Отправить запрос</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CyberVPN. Все права защищены. Твой сервер — твои правила.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                
+                // Закрываем все остальные открытые вкладки
+                const activeItem = document.querySelector('.faq-item.active');
+                if (activeItem && activeItem !== item) {
+                    activeItem.classList.remove('active');
+                }
+
+                // Переключаем текущую вкладку
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
